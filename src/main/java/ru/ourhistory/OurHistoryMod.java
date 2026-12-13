@@ -19,6 +19,8 @@ public class OurHistoryMod {
         IEventBus modBus = FMLJavaModLoadingContext.get().getModEventBus();
         ITEMS.register("story_journal", () -> new StoryJournalItem(new Item.Properties().stacksTo(1)));
         ITEMS.register("story_phone", () -> new StoryPhoneItem(new Item.Properties().stacksTo(1)));
+        ITEMS.register("school_blueprint", () -> new SchoolBlueprintItem(new Item.Properties().stacksTo(1)));
+        ITEMS.register("arcade_ticket", () -> new ArcadeTicketItem(new Item.Properties().stacksTo(16)));
         ITEMS.register(modBus);
         modBus.addListener(this::addCreative);
     }
