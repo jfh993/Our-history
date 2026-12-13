@@ -1,51 +1,52 @@
 # Our History — Minecraft story mod
 
-**Minecraft:** Java Edition 1.20.1 · **Loader:** Forge 47.x · **Java:** 17 · **Mod ID:** `ourhistory`
+**Minecraft Java:** 1.20.1 · **Forge:** 47.x · **Java:** 17 · **Mod ID:** `ourhistory`
 
-A story-driven Minecraft mod about Эвелина and Толя. The intended experience is a complete story campaign—not just a phone interface—with school exploration, NPC conversations, quests, relationship progression, and an in-game smartphone with chat-style scenes and minigames.
+A story mod about Эвелина and Толя. The target is a complete campaign with a school, NPCs, quests, relationship progression, smartphone, chats and minigames.
 
-## Current repository state
+## Implemented in the current source
 
-This is the initial source scaffold:
-- Forge 1.20.1 project structure and Gradle build configuration.
-- Registered **Story Journal** item as the first in-game story interaction.
-- Initial narrative outline based only on the details provided so far.
+- Forge mod entry point and item registration.
+- **Story Journal** item: right-click advances through five story chapters; sneak + right-click replays the current chapter.
+- **Smartphone** item: displays an in-game phone/status panel in chat as an early interaction prototype.
+- Player-persistent story chapter, trust score and hug counter data.
+- The five known story scenes are represented in code, from the first remembered school interaction to the 12 December confession.
+- Russian and English item names and item models.
+- GitHub Actions build workflow.
 
-**This is not yet the complete playable mod.** The school map, character NPCs, quest engine, relationship persistence, smartphone UI, minigames, models, textures, full campaign, and game testing remain to be implemented.
+## Important status
 
-## Story facts currently represented
+This is a playable **early prototype**, not yet the complete mod requested. It currently does not contain the finished school map, animated character NPCs, dialogue GUI, full smartphone GUI, actual minigames, hug interaction between NPCs, custom models/textures, or a tested release JAR. Those are the next implementation milestones. The story intentionally stops at the known confession; it does not invent an in-person meeting or phone call afterwards.
 
-- The first remembered interaction happened around three days before Толя transferred into fifth grade.
-- Эвелина said something to Матвей; Толя overheard and replied.
-- The remembered phrase is: «Шаря взяла ложку».
-- They became close friends, exchanged Telegram contacts and later MAX contacts.
-- After being reseated at school, they began communicating much more.
-- Their friendship gradually became romantic.
-- On **12 December**, Эвелина confessed by message at **14:16** and suggested dating. Толя replied «Давай» at **14:17**.
-- Толя had planned to confess at **15:30** that day.
-- They have not met in person or called each other after the confession. The current story endpoint must respect this.
+## Story details encoded
 
-Unknown future events are intentionally not invented.
+- First remembered interaction: around three days before Толя transferred into fifth grade; Эвелина said something to Матвей and Толя replied.
+- Remembered phrase: «Шаря взяла ложку».
+- They became best friends and exchanged Telegram, then MAX contacts.
+- They communicated more after being reseated at school.
+- Trust, hugs and sharing personal things brought them closer.
+- On 12 December, Эвелина confessed by message at 14:16; Толя replied «Давай» at 14:17.
+- Толя had planned to confess at 15:30 that day.
+- They have not met in person or called each other after the confession.
 
-## Build
+## Build locally
 
-Requirements: JDK 17 and internet access for Gradle dependency resolution.
+Install JDK 17 and Gradle 8.x, then run:
 
-Windows: `gradlew.bat build`  
-Linux/macOS: `./gradlew build`
+```bash
+gradle build
+```
 
-The built JAR will appear in `build/libs/`.
+On Windows use `gradle.bat build`. The JAR is written to `build/libs/`.
 
-## Development plan
+## Roadmap
 
-1. School world/map and classroom interactions.
-2. NPCs for Эвелина, Толя, Матвей, with dialogue and story flags.
-3. Chapter and quest system for the known friendship story.
-4. Relationship values, trust, and hug interactions.
-5. Smartphone interface with fictional chat screens, gallery, notifications, and original minigames inspired by the games they play.
-6. Story progression ending at the known confession; later chapters only when real events are supplied.
-7. Assets, localization, multiplayer checks, and in-game testing.
+1. Build and verify the current source against Forge 1.20.1.
+2. Add the explorable school layout and school-day events.
+3. Add Эвелина, Толя and Матвей NPCs with dialogue and quest triggers.
+4. Add an actual dialogue UI and branching choices.
+5. Add a graphical smartphone with Telegram/MAX-style fictional chats, gallery, notifications and original minigames.
+6. Connect NPC interactions, hugs, trust and story chapter progression.
+7. Add custom skins/models, sounds, textures, and package a tested JAR.
 
-## License
-
-No license has been selected yet. Do not redistribute personal screenshots/audio or third-party assets without permission.
+No real private messages, photos or voice recordings are included in this repository.
