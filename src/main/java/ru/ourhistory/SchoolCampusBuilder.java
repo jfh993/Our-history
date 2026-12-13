@@ -49,6 +49,10 @@ public final class SchoolCampusBuilder {
         buildLibrary(level, origin);
         buildGym(level, origin);
         buildCourtyard(level, origin);
+        buildDiscoveryMarkers(level, origin);
+        player.getPersistentData().putInt("ourhistory_campus_x", origin.getX());
+        player.getPersistentData().putInt("ourhistory_campus_y", origin.getY());
+        player.getPersistentData().putInt("ourhistory_campus_z", origin.getZ());
 
         BlockPos entrance = origin.offset(WIDTH / 2, 1, 2);
         player.teleportTo(entrance.getX() + 0.5, (double) entrance.getY(), entrance.getZ() + 0.5);
@@ -156,6 +160,14 @@ public final class SchoolCampusBuilder {
             }
         }
         put(level, o, 38, 6, 24, Blocks.SEA_LANTERN.defaultBlockState());
+    }
+
+    private static void buildDiscoveryMarkers(Level level, BlockPos o) {
+        // Each marker is a tangible interaction point used by the exploration quest.
+        put(level, o, 5, 3, 8, Blocks.LECTERN.defaultBlockState());       // library archive
+        put(level, o, 16, 3, 8, Blocks.CHISELED_BOOKSHELF.defaultBlockState()); // classroom
+        put(level, o, 38, 3, 24, Blocks.TARGET.defaultBlockState());      // gym challenge marker
+        put(level, o, 22, 1, 2, Blocks.BELL.defaultBlockState());          // school courtyard
     }
 
     private static void buildCourtyard(Level level, BlockPos o) {
