@@ -1,3 +1,6 @@
 {
-  "item.ourhistory.story_journal": "Our History — Story Journal"
+  "item.ourhistory.story_journal": "Our History — Story Journal",
+  "item.ourhistory.npc_evelina": "Summon Evelina",
+  "item.ourhistory.npc_tolya": "Summon Tolya",
+  "item.ourhistory.npc_matvey": "Summon Matvey"
 }
