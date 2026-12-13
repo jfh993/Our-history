@@ -2,5 +2,8 @@
   "item.ourhistory.story_journal": "Наша история — дневник",
   "item.ourhistory.story_phone": "Смартфон",
   "item.ourhistory.school_blueprint": "План школы",
-  "item.ourhistory.arcade_ticket": "Игровой билет"
+  "item.ourhistory.arcade_ticket": "Игровой билет",
+  "item.ourhistory.npc_evelina": "Призыв Эвелины",
+  "item.ourhistory.npc_tolya": "Призыв Толи",
+  "item.ourhistory.npc_matvey": "Призыв Матвея"
 }
