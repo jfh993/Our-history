@@ -1,6 +1,6 @@
 package ru.ourhistory;
 
-import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.player.Player;
@@ -13,10 +13,8 @@ public class StoryJournalItem extends Item {
 
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
-        if (!level.isClientSide) {
-            player.displayClientMessage(Component.literal("Our History — история Эвелины и Толи"), false);
-            player.displayClientMessage(Component.literal("Глава 1: начало дружбы."), false);
-            player.displayClientMessage(Component.literal("Ранняя версия проекта: сюжетные сцены и задания ещё в разработке."), false);
+        if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+            StoryProgress.advance(serverPlayer);
         }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }
