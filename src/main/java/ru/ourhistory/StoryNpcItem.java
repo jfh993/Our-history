@@ -35,8 +35,8 @@ public class StoryNpcItem extends Item {
 
         if (context.getPlayer() != null) {
             context.getPlayer().displayClientMessage(Component.literal("§dПерсонаж " + npcName + " появился в мире."), true);
+            if (!context.getPlayer().getAbilities().instabuild) context.getItemInHand().shrink(1);
         }
-        if (!context.getPlayer().getAbilities().instabuild) context.getItemInHand().shrink(1);
         return InteractionResult.CONSUME;
     }
 }
