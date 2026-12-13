@@ -55,7 +55,7 @@ public final class CityWorldGenerator {
                         : Blocks.GRASS_BLOCK.defaultBlockState();
                     level.setBlock(new BlockPos(x, y, z), fill, 2);
                 }
-                for (int y = STREET_LEVEL + 1; y <= STREET_LEVEL + 24; y++) {
+                for (int y = STREET_LEVEL + 1; y <= STREET_LEVEL + 56; y++) {
                     level.setBlock(new BlockPos(x, y, z), Blocks.AIR.defaultBlockState(), 2);
                 }
 
@@ -84,6 +84,7 @@ public final class CityWorldGenerator {
                 generateLotColumn(level, x, z);
                 generateSchoolDistrict(level, x, z);
                 generateCentralLandmarks(level, x, z);
+                generateFixedLandmarks(level, x, z);
             }
         }
     }
@@ -193,6 +194,54 @@ public final class CityWorldGenerator {
             if (Math.floorMod(z, 96) < 12) {
                 level.setBlock(new BlockPos(x, STREET_LEVEL + 1, z), Blocks.STONE_BRICK_SLAB.defaultBlockState(), 2);
             }
+        }
+    }
+
+    private static void generateFixedLandmarks(ServerLevel level, int x, int z) {
+        BlockPos pos = new BlockPos(x, STREET_LEVEL + 1, z);
+        if (x == 0 && z == 0) {
+            level.setBlock(pos, Blocks.BELL.defaultBlockState(), 2);
+        } else if (x == 160 && z == 160) {
+            level.setBlock(pos, Blocks.BELL.defaultBlockState(), 2);
+        } else if (x == -160 && z == 160) {
+            level.setBlock(pos, Blocks.LECTERN.defaultBlockState(), 2);
+        } else if (x == -400 && z == 400) {
+            level.setBlock(pos, Blocks.CHISELED_BOOKSHELF.defaultBlockState(), 2);
+        }
+
+        // A distinct low-rise cafe around the east canal.
+        if (x >= 128 && x <= 192 && z >= 128 && z <= 192) {
+            boolean edge = x == 128 || x == 192 || z == 128 || z == 192;
+            if (edge) {
+                for (int y = STREET_LEVEL + 1; y <= STREET_LEVEL + 6; y++)
+                    level.setBlock(new BlockPos(x, y, z), y >= STREET_LEVEL + 5 ? Blocks.GLASS.defaultBlockState() : Blocks.ORANGE_TERRACOTTA.defaultBlockState(), 2);
+            }
+            if (x > 128 && x < 192 && z > 128 && z < 192 && (x % 8 == 0) && (z % 8 == 0))
+                level.setBlock(pos, Blocks.SPRUCE_PLANKS.defaultBlockState(), 2);
+        }
+
+        // A larger shopping arcade on the opposite side of the centre.
+        if (x >= -192 && x <= -128 && z >= 128 && z <= 192) {
+            boolean edge = x == -192 || x == -128 || z == 128 || z == 192;
+            if (edge) {
+                for (int y = STREET_LEVEL + 1; y <= STREET_LEVEL + 10; y++)
+                    level.setBlock(new BlockPos(x, y, z), y >= STREET_LEVEL + 7 ? Blocks.GLASS.defaultBlockState() : Blocks.LIGHT_BLUE_CONCRETE.defaultBlockState(), 2);
+            }
+            if (x > -192 && x < -128 && z > 128 && z < 192 && Math.floorMod(x + z, 12) == 0)
+                level.setBlock(pos, Blocks.BARREL.defaultBlockState(), 2);
+        }
+
+        // Main school building inside its walled district.
+        if (x >= -480 && x <= -320 && z >= 320 && z <= 420) {
+            boolean edge = x == -480 || x == -320 || z == 320 || z == 420;
+            if (edge) {
+                for (int y = STREET_LEVEL + 1; y <= STREET_LEVEL + 13; y++) {
+                    boolean window = y % 4 == 2 || y % 4 == 3;
+                    level.setBlock(new BlockPos(x, y, z), window ? Blocks.GLASS.defaultBlockState() : Blocks.WHITE_CONCRETE.defaultBlockState(), 2);
+                }
+            }
+            if (!edge && Math.floorMod(x + z, 24) == 0)
+                level.setBlock(pos, Blocks.OAK_PLANKS.defaultBlockState(), 2);
         }
     }
 
