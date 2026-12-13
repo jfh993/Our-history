@@ -51,8 +51,7 @@ public final class SchoolCampusBuilder {
         buildCourtyard(level, origin);
 
         BlockPos entrance = origin.offset(WIDTH / 2, 1, 2);
-        player.teleportTo(entrance.getX() + 0.5, entrance.getY(), entrance.getZ() + 0.5,
-                player.getYRot(), player.getXRot());
+        player.teleportTo(entrance.getX() + 0.5, (double) entrance.getY(), entrance.getZ() + 0.5);
         StoryQuestSystem.onCampusBuilt(player);
         player.sendSystemMessage(Component.literal("§a§lШКОЛЬНЫЙ КАМПУС ПОСТРОЕН"));
         player.sendSystemMessage(Component.literal("§7Исследуй кабинеты, коридоры, библиотеку, спортзал и двор."));
