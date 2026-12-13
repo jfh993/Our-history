@@ -21,6 +21,9 @@ public class OurHistoryMod {
         ITEMS.register("story_phone", () -> new StoryPhoneItem(new Item.Properties().stacksTo(1)));
         ITEMS.register("school_blueprint", () -> new SchoolBlueprintItem(new Item.Properties().stacksTo(1)));
         ITEMS.register("arcade_ticket", () -> new ArcadeTicketItem(new Item.Properties().stacksTo(16)));
+        ITEMS.register("npc_evelina", () -> new StoryNpcItem(new Item.Properties().stacksTo(16), "evelina", "Эвелина"));
+        ITEMS.register("npc_tolya", () -> new StoryNpcItem(new Item.Properties().stacksTo(16), "tolya", "Толя"));
+        ITEMS.register("npc_matvey", () -> new StoryNpcItem(new Item.Properties().stacksTo(16), "matvey", "Матвей"));
         ITEMS.register(modBus);
         modBus.addListener(this::addCreative);
     }
