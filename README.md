@@ -11,17 +11,19 @@ An original story adventure inspired by the scale and presentation of episodic M
 - Three summonable story NPCs: Эвелина, Толя and Матвей. They use vanilla villager visuals for now and have cycling dialogue.
 - Timed dialogue cutscene playback through `/ohscene`, or `/ohscene 1` through `/ohscene 5`.
 - A milestone quest chain with seven stages, triggered by talking to Матвей, talking to Эвелина, opening the phone, revisiting dialogue, a hug interaction and completing the confession chapter.
-- `/ohquest` displays the current objective; `/ohquest restart` restarts only the objective chain.
+- `/ohcity` generates the main 129×129 city hub; `/ohquest` displays the current objective; `/ohquest restart` restarts only the objective chain.
+- The city contains a school district, apartment blocks, a cafe, shopping arcade, park, fountain, benches, street grid, sidewalks and streetlights. Four landmark blocks trigger one-time exploration discoveries.
+- The optional `/ohschool` generator remains available for a separate, more detailed school campus.
 - A school-wing construction item and a basic arithmetic arcade challenge.
 - Smartphone item with story status text.
 - GitHub Actions compiles the Forge mod and uploads a JAR artifact.
 
 ## Honest development status
 
-This is still an **early playable foundation**, not yet a production-scale story mod. The dialogue scenes are timed text, not cinematic camera sequences. NPCs currently use vanilla villager models. The phone is not yet a graphical smartphone interface. The school builder creates a compact school wing, not a complete town or detailed school campus. The arcade challenge is a simple command-based prototype, not a collection of polished mini-games.
+This is still an **early playable foundation**, not yet a production-scale story mod. The dialogue scenes are timed text, not cinematic camera sequences. NPCs currently use vanilla villager models. The phone is not yet a graphical smartphone interface. The city generator is a block-built prototype map, not a hand-crafted production-scale city; building interiors, NPC schedules, vehicles and transit are still being expanded. The arcade challenge is a simple command-based prototype, not a collection of polished mini-games.
 
 Next major milestones:
-1. Expand the campus with additional wings, a proper second floor and surrounding town area.
+1. Expand city interiors, add residential streets, more shops, transit and explorable buildings.
 2. Replace generic villagers with custom character models, skins, animations and expressive dialogue UI.
 3. Add camera/blocking-based cinematic scenes with sound and music cues.
 4. Build a real phone GUI with fictional chat threads, gallery, notifications and original mini-games.
