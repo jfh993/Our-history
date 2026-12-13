@@ -21,7 +21,7 @@ An original story adventure inspired by the scale and presentation of episodic M
 This is still an **early playable foundation**, not yet a production-scale story mod. The dialogue scenes are timed text, not cinematic camera sequences. NPCs currently use vanilla villager models. The phone is not yet a graphical smartphone interface. The school builder creates a compact school wing, not a complete town or detailed school campus. The arcade challenge is a simple command-based prototype, not a collection of polished mini-games.
 
 Next major milestones:
-1. Build a detailed school campus and explorable town area.
+1. Expand the campus with additional wings, a proper second floor and surrounding town area.
 2. Replace generic villagers with custom character models, skins, animations and expressive dialogue UI.
 3. Add camera/blocking-based cinematic scenes with sound and music cues.
 4. Build a real phone GUI with fictional chat threads, gallery, notifications and original mini-games.
