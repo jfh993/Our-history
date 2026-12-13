@@ -34,11 +34,10 @@ public final class CityWorldGenerator {
         ServerLevel overworld = level.getServer().overworld();
         CityChunkData data = overworld.getDataStorage().computeIfAbsent(
             CityChunkData::load, CityChunkData::new, "ourhistory_city_chunks");
-        long key = chunk.getPos().toLong();
-        if (data.isGenerated(key)) return;
+        if (data.isGenerated(chunkX, chunkZ)) return;
 
         generateChunk(level, minX, minZ);
-        data.markGenerated(key);
+        data.markGenerated(chunkX, chunkZ);
     }
 
     private static void generateChunk(ServerLevel level, int minX, int minZ) {
