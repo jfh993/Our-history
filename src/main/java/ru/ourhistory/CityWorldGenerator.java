@@ -199,15 +199,6 @@ public final class CityWorldGenerator {
 
     private static void generateFixedLandmarks(ServerLevel level, int x, int z) {
         BlockPos pos = new BlockPos(x, STREET_LEVEL + 1, z);
-        if (x == 0 && z == 0) {
-            level.setBlock(pos, Blocks.BELL.defaultBlockState(), 2);
-        } else if (x == 160 && z == 160) {
-            level.setBlock(pos, Blocks.BELL.defaultBlockState(), 2);
-        } else if (x == -160 && z == 160) {
-            level.setBlock(pos, Blocks.LECTERN.defaultBlockState(), 2);
-        } else if (x == -400 && z == 400) {
-            level.setBlock(pos, Blocks.CHISELED_BOOKSHELF.defaultBlockState(), 2);
-        }
 
         // A distinct low-rise cafe around the east canal.
         if (x >= 128 && x <= 192 && z >= 128 && z <= 192) {
@@ -243,6 +234,11 @@ public final class CityWorldGenerator {
             if (!edge && Math.floorMod(x + z, 24) == 0)
                 level.setBlock(pos, Blocks.OAK_PLANKS.defaultBlockState(), 2);
         }
+        // Place interaction markers last so district decoration never overwrites them.
+        if (x == 0 && z == 0) level.setBlock(pos, Blocks.BELL.defaultBlockState(), 2);
+        else if (x == 160 && z == 160) level.setBlock(pos, Blocks.BELL.defaultBlockState(), 2);
+        else if (x == -160 && z == 160) level.setBlock(pos, Blocks.LECTERN.defaultBlockState(), 2);
+        else if (x == -400 && z == 400) level.setBlock(pos, Blocks.CHISELED_BOOKSHELF.defaultBlockState(), 2);
     }
 
     private static void column(ServerLevel level, int x, int y, int z, BlockState state, int height) {
