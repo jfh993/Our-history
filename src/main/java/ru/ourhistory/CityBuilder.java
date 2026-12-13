@@ -45,7 +45,6 @@ public final class CityBuilder {
         cafe(level,o);
         shops(level,o);
         park(level,o);
-        houses(level,o);
         plaza(level,o);
         markers(level,o);
         player.getPersistentData().putInt("ourhistory_city_x",o.getX());
@@ -118,26 +117,26 @@ public final class CityBuilder {
         }
     }
     private static void school(Level l,BlockPos o){
-        building(l,o,12,82,49,116,Blocks.WHITE_CONCRETE.defaultBlockState(),2);
-        f(l,o,13,2,83,48,2,115,Blocks.SMOOTH_STONE.defaultBlockState());
+        building(l,o,12,12,49,49,Blocks.WHITE_CONCRETE.defaultBlockState(),2);
+        f(l,o,13,2,13,48,2,48,Blocks.SMOOTH_STONE.defaultBlockState());
         for(int x=17;x<45;x+=6){
             f(l,o,x,2,88,x+2,2,91,Blocks.OAK_PLANKS.defaultBlockState());
             p(l,o,x,3,88,Blocks.OAK_STAIRS.defaultBlockState());
         }
         f(l,o,26,2,82,35,4,82,Blocks.AIR.defaultBlockState());
-        p(l,o,30,3,84,Blocks.BELL.defaultBlockState());
-        p(l,o,30,9,99,Blocks.SEA_LANTERN.defaultBlockState());
+        p(l,o,30,3,14,Blocks.BELL.defaultBlockState());
+        p(l,o,30,9,30,Blocks.SEA_LANTERN.defaultBlockState());
     }
     private static void cafe(Level l,BlockPos o){
-        building(l,o,82,12,116,35,Blocks.ORANGE_TERRACOTTA.defaultBlockState(),1);
-        f(l,o,84,2,14,114,2,33,Blocks.SPRUCE_PLANKS.defaultBlockState());
-        f(l,o,92,2,20,106,2,21,Blocks.OAK_PLANKS.defaultBlockState());
-        for(int x:new int[]{88,98,108})for(int z:new int[]{25,30}){
+        building(l,o,82,40,116,56,Blocks.ORANGE_TERRACOTTA.defaultBlockState(),1);
+        f(l,o,84,2,42,114,2,54,Blocks.SPRUCE_PLANKS.defaultBlockState());
+        f(l,o,92,2,46,106,2,47,Blocks.OAK_PLANKS.defaultBlockState());
+        for(int x:new int[]{88,98,108})for(int z:new int[]{49,53}){
             p(l,o,x,2,z,Blocks.OAK_FENCE.defaultBlockState());
             p(l,o,x,3,z,Blocks.OAK_PRESSURE_PLATE.defaultBlockState());
         }
-        p(l,o,99,2,14,Blocks.BELL.defaultBlockState());
-        p(l,o,99,5,13,Blocks.LANTERN.defaultBlockState());
+        p(l,o,99,2,42,Blocks.BELL.defaultBlockState());
+        p(l,o,99,5,41,Blocks.LANTERN.defaultBlockState());
     }
     private static void shops(Level l,BlockPos o){
         building(l,o,82,82,116,113,Blocks.LIGHT_BLUE_TERRACOTTA.defaultBlockState(),2);
@@ -149,28 +148,20 @@ public final class CityBuilder {
         p(l,o,99,3,91,Blocks.LECTERN.defaultBlockState());
     }
     private static void park(Level l,BlockPos o){
-        f(l,o,12,0,12,48,0,48,Blocks.MOSS_BLOCK.defaultBlockState());
-        f(l,o,15,0,15,45,0,45,Blocks.GRASS_BLOCK.defaultBlockState());
-        f(l,o,27,0,27,33,0,33,Blocks.WATER.defaultBlockState());
-        f(l,o,28,1,28,32,1,32,Blocks.WATER.defaultBlockState());
-        for(int[] tree:new int[][]{{18,19},{39,19},{18,40},{40,40},{24,44},{35,16}}){
+        f(l,o,12,0,82,48,0,118,Blocks.MOSS_BLOCK.defaultBlockState());
+        f(l,o,15,0,85,45,0,115,Blocks.GRASS_BLOCK.defaultBlockState());
+        f(l,o,27,0,97,33,0,103,Blocks.WATER.defaultBlockState());
+        f(l,o,28,1,98,32,1,102,Blocks.WATER.defaultBlockState());
+        for(int[] tree:new int[][]{{18,89},{39,89},{18,110},{40,110},{24,114},{35,86}}){
             f(l,o,tree[0],1,tree[1],tree[0],4,tree[1],Blocks.OAK_LOG.defaultBlockState());
             f(l,o,tree[0]-2,4,tree[1]-2,tree[0]+2,6,tree[1]+2,Blocks.OAK_LEAVES.defaultBlockState());
         }
-        for(int[] bench:new int[][]{{21,30},{39,30},{30,21},{30,39}}){
+        for(int[] bench:new int[][]{{21,100},{39,100},{30,91},{30,109}}){
             f(l,o,bench[0]-1,1,bench[1],bench[0]+1,1,bench[1],Blocks.SPRUCE_SLAB.defaultBlockState());
             p(l,o,bench[0]-1,2,bench[1],Blocks.SPRUCE_STAIRS.defaultBlockState());
             p(l,o,bench[0]+1,2,bench[1],Blocks.SPRUCE_STAIRS.defaultBlockState());
         }
-        for(int x=15;x<=45;x+=10)lamp(l,o,x,14);
-    }
-    private static void houses(Level l,BlockPos o){
-        building(l,o,12,12,34,35,Blocks.WHITE_TERRACOTTA.defaultBlockState(),2);
-        building(l,o,92,12,116,35,Blocks.YELLOW_TERRACOTTA.defaultBlockState(),2);
-        for(int x:new int[]{17,27,97,108}){
-            p(l,o,x,1,38,Blocks.OAK_LOG.defaultBlockState());
-            f(l,o,x-2,2,37,x+2,4,41,Blocks.OAK_LEAVES.defaultBlockState());
-        }
+        for(int x=15;x<=45;x+=10)lamp(l,o,x,84);
     }
     private static void plaza(Level l,BlockPos o){
         f(l,o,76,0,76,84,0,84,Blocks.SMOOTH_STONE.defaultBlockState());
@@ -180,9 +171,9 @@ public final class CityBuilder {
         for(int[] pos:new int[][]{{76,76},{84,76},{76,84},{84,84}})lamp(l,o,pos[0],pos[1]);
     }
     private static void markers(Level l,BlockPos o){
-        p(l,o,30,2,30,Blocks.BELL.defaultBlockState());       // park fountain
-        p(l,o,99,2,14,Blocks.BELL.defaultBlockState());       // cafe counter
+        p(l,o,30,2,100,Blocks.BELL.defaultBlockState());      // park fountain
+        p(l,o,99,2,42,Blocks.BELL.defaultBlockState());       // cafe counter
         p(l,o,99,3,91,Blocks.LECTERN.defaultBlockState());    // shopping arcade
-        p(l,o,30,3,84,Blocks.CHISELED_BOOKSHELF.defaultBlockState()); // school
+        p(l,o,30,3,14,Blocks.CHISELED_BOOKSHELF.defaultBlockState()); // school
     }
 }
