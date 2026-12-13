@@ -31,31 +31,11 @@ public final class CityBuilder {
     }
 
     private static int build(ServerPlayer player) {
-        Level level=player.level();
-        BlockPos o=player.blockPosition().offset(-SIZE/2,-1,-SIZE/2);
-        if(!level.hasChunksAt(o.offset(-2,0,-2),o.offset(SIZE+2,HEIGHT+3,SIZE+2))) {
-            player.sendSystemMessage(Component.literal("§cНе все чанки города загружены. Подойди к открытому месту и повтори /ohcity."));
-            return 0;
-        }
-        ground(level,o);
-        roads(level,o);
-        school(level,o);
-        apartments(level,o,12,12,34,36,Blocks.BRICKS.defaultBlockState(),4);
-        apartments(level,o,92,12,116,36,Blocks.SPRUCE_PLANKS.defaultBlockState(),5);
-        cafe(level,o);
-        shops(level,o);
-        park(level,o);
-        plaza(level,o);
-        markers(level,o);
-        player.getPersistentData().putInt("ourhistory_city_x",o.getX());
-        player.getPersistentData().putInt("ourhistory_city_y",o.getY());
-        player.getPersistentData().putInt("ourhistory_city_z",o.getZ());
-        BlockPos spawn=o.offset(64,1,58);
-        player.teleportTo(spawn.getX()+0.5,(double)spawn.getY(),spawn.getZ()+0.5);
-        StoryQuestSystem.onCityBuilt(player);
-        player.sendSystemMessage(Component.literal("§a§lГОРОД ПОСТРОЕН"));
-        player.sendSystemMessage(Component.literal("§7Это главный мир истории: школа, жилые кварталы, кафе, магазины, парк и площадь."));
-        player.sendSystemMessage(Component.literal("§eИсследуй город и используй §f/ohquest §eдля текущей цели."));
+        BlockPos start = new BlockPos(0, 81, 12);
+        player.serverLevel().setDefaultSpawnPos(new BlockPos(0, 81, 0), 0.0F);
+        player.teleportTo(start.getX() + 0.5D, (double) start.getY(), start.getZ() + 0.5D);
+        player.sendSystemMessage(Component.literal("§aТы в главном городе истории. Новые кварталы генерируются по мере исследования."));
+        player.sendSystemMessage(Component.literal("§7Город занимает территорию около 38 × 38 км. Используй §f/ohquest §7для заданий."));
         return 1;
     }
 
