@@ -1,39 +1,46 @@
 package ru.ourhistory;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.BitSet;
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.LongArrayTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.world.level.saveddata.SavedData;
 
-/** Persists which procedural city chunks have already been generated. */
+/** Compact persistent bitset: one bit per possible chunk in the 38 km city footprint. */
 public final class CityChunkData extends SavedData {
-    private final Set<Long> generated = new HashSet<>();
+    private static final int CHUNK_RADIUS = 1_188;
+    private static final int DIAMETER = CHUNK_RADIUS * 2;
+    private final BitSet generated = new BitSet(DIAMETER * DIAMETER);
 
     public CityChunkData() {}
 
     public static CityChunkData load(CompoundTag tag) {
         CityChunkData data = new CityChunkData();
-        long[] values = tag.getLongArray("generated_chunks");
-        for (long value : values) data.generated.add(value);
+        data.generated.or(BitSet.valueOf(tag.getLongArray("generated_chunks")));
         return data;
     }
 
-    public boolean isGenerated(long chunkKey) {
-        return generated.contains(chunkKey);
+    private int index(int chunkX, int chunkZ) {
+        int x = chunkX + CHUNK_RADIUS;
+        int z = chunkZ + CHUNK_RADIUS;
+        if (x < 0 || x >= DIAMETER || z < 0 || z >= DIAMETER) return -1;
+        return x * DIAMETER + z;
     }
 
-    public void markGenerated(long chunkKey) {
-        if (generated.add(chunkKey)) setDirty();
+    public boolean isGenerated(int chunkX, int chunkZ) {
+        int index = index(chunkX, chunkZ);
+        return index >= 0 && generated.get(index);
+    }
+
+    public void markGenerated(int chunkX, int chunkZ) {
+        int index = index(chunkX, chunkZ);
+        if (index >= 0 && !generated.get(index)) {
+            generated.set(index);
+            setDirty();
+        }
     }
 
     @Override
     public CompoundTag save(CompoundTag tag) {
-        long[] values = new long[generated.size()];
-        int index = 0;
-        for (long value : generated) values[index++] = value;
-        tag.put("generated_chunks", new LongArrayTag(values));
+        tag.putLongArray("generated_chunks", generated.toLongArray());
         return tag;
     }
 }
