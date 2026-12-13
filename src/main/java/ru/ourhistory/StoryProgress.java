@@ -30,6 +30,14 @@ public final class StoryProgress {
         player.sendSystemMessage(Component.literal("§dОбнимашки. Доверие: " + trust(player) + "/100"));
     }
 
+    public static void setChapter(ServerPlayer player, int chapter) {
+        int safeChapter = Math.max(0, Math.min(StoryScenes.SCENES.length - 1, chapter));
+        CompoundTag tag = data(player);
+        tag.putInt("chapter", safeChapter);
+        tag.putBoolean("started", true);
+        show(player);
+    }
+
     public static void advance(ServerPlayer player) {
         CompoundTag tag = data(player);
         if (!tag.getBoolean("started")) {
