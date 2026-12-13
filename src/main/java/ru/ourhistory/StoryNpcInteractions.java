@@ -34,14 +34,16 @@ public final class StoryNpcInteractions {
 
         event.setCanceled(true);
         event.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
-
         if (event.getHand() == net.minecraft.world.InteractionHand.OFF_HAND) return;
+
+        StoryQuestSystem.onNpcTalk(player, id, player.isShiftKeyDown());
+
         int index = villager.getPersistentData().getInt("ourhistory_dialogue");
         String[][] lines = switch (id) {
             case "evelina" -> EVELINA;
             case "tolya" -> TOLYA;
             case "matvey" -> MATVEY;
-            default -> new String[][]{{"..." }};
+            default -> new String[][]{{"..."}};
         };
         String[] exchange = lines[index % lines.length];
         player.sendSystemMessage(Component.literal("§d§l" + villager.getName().getString()));
