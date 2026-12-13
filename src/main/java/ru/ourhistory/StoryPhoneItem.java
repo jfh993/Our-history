@@ -15,11 +15,13 @@ public class StoryPhoneItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide && player instanceof ServerPlayer serverPlayer) {
+            StoryQuestSystem.onPhoneOpened(serverPlayer);
             serverPlayer.sendSystemMessage(Component.literal("§b§lСмартфон"));
             serverPlayer.sendSystemMessage(Component.literal("§7Telegram · MAX · Галерея · Мини-игры"));
-            serverPlayer.sendSystemMessage(Component.literal("§fВ ранней версии доступны записи вашей истории через дневник."));
-            serverPlayer.sendSystemMessage(Component.literal("§7Следующие игровые приложения будут добавлены отдельными экранами."));
+            serverPlayer.sendSystemMessage(Component.literal("§fИстория контактов: сначала Telegram, затем MAX."));
+            serverPlayer.sendSystemMessage(Component.literal("§7Полноценные графические приложения и мини-игры ещё находятся в разработке."));
             serverPlayer.sendSystemMessage(Component.literal("§dДоверие: " + StoryProgress.trust(serverPlayer) + "/100"));
+            serverPlayer.sendSystemMessage(Component.literal("§7Текущая цель: /ohquest"));
         }
         return InteractionResultHolder.sidedSuccess(player.getItemInHand(hand), level.isClientSide());
     }
