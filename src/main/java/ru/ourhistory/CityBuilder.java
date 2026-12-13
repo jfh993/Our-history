@@ -120,10 +120,10 @@ public final class CityBuilder {
         building(l,o,12,12,49,49,Blocks.WHITE_CONCRETE.defaultBlockState(),2);
         f(l,o,13,2,13,48,2,48,Blocks.SMOOTH_STONE.defaultBlockState());
         for(int x=17;x<45;x+=6){
-            f(l,o,x,2,88,x+2,2,91,Blocks.OAK_PLANKS.defaultBlockState());
-            p(l,o,x,3,88,Blocks.OAK_STAIRS.defaultBlockState());
+            f(l,o,x,2,18,x+2,2,21,Blocks.OAK_PLANKS.defaultBlockState());
+            p(l,o,x,3,18,Blocks.OAK_STAIRS.defaultBlockState());
         }
-        f(l,o,26,2,82,35,4,82,Blocks.AIR.defaultBlockState());
+        f(l,o,26,2,12,35,4,12,Blocks.AIR.defaultBlockState());
         p(l,o,30,3,14,Blocks.BELL.defaultBlockState());
         p(l,o,30,9,30,Blocks.SEA_LANTERN.defaultBlockState());
     }
