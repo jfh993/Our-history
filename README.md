@@ -11,7 +11,10 @@ An original story adventure inspired by the scale and presentation of episodic M
 - Three summonable story NPCs: Эвелина, Толя and Матвей. They use vanilla villager visuals for now and have cycling dialogue.
 - Timed dialogue cutscene playback through `/ohscene`, or `/ohscene 1` through `/ohscene 5`.
 - A milestone quest chain with seven stages, triggered by talking to Матвей, talking to Эвелина, opening the phone, revisiting dialogue, a hug interaction and completing the confession chapter.
-- `/ohcity` generates the main 129×129 city hub; `/ohquest` displays the current objective; `/ohquest restart` restarts only the objective chain.
+- New players are moved into the city centre automatically on first join; `/ohcity` returns to the central square; `/ohquest` displays the current objective; `/ohquest restart` restarts only the objective chain.
+- The overworld is procedurally converted into a persistent city as chunks are first explored. The planned urban footprint is approximately 38×38 km (about 1,440 km², comparable in area to Saint Petersburg); chunks outside the city boundary remain normal Minecraft terrain.
+- The city is generated on demand rather than preloaded all at once, and a compact saved bitset prevents already-generated chunks from being rebuilt when revisited.
+- Major city features include a street grid, arterial avenues, curving canals, parks, residential blocks, a central square, a cafe district, a shopping arcade and a school quarter.
 - The city contains a school district, apartment blocks, a cafe, shopping arcade, park, fountain, benches, street grid, sidewalks and streetlights. Four landmark blocks trigger one-time exploration discoveries.
 - The optional `/ohschool` generator remains available for a separate, more detailed school campus.
 - A school-wing construction item and a basic arithmetic arcade challenge.
@@ -20,10 +23,10 @@ An original story adventure inspired by the scale and presentation of episodic M
 
 ## Honest development status
 
-This is still an **early playable foundation**, not yet a production-scale story mod. The dialogue scenes are timed text, not cinematic camera sequences. NPCs currently use vanilla villager models. The phone is not yet a graphical smartphone interface. The city generator is a block-built prototype map, not a hand-crafted production-scale city; building interiors, NPC schedules, vehicles and transit are still being expanded. The arcade challenge is a simple command-based prototype, not a collection of polished mini-games.
+This is still an **early playable foundation**, not yet a production-scale story mod. The dialogue scenes are timed text, not cinematic camera sequences. NPCs currently use vanilla villager models. The phone is not yet a graphical smartphone interface. The procedural city establishes a large urban footprint, but its buildings are currently simple block-built shells and repeating districts, not detailed hand-crafted replicas of Saint Petersburg. Interiors, NPC schedules, vehicles, bridges and transit still need substantial work. The arcade challenge is a simple command-based prototype, not a collection of polished mini-games.
 
 Next major milestones:
-1. Expand city interiors, add residential streets, more shops, transit and explorable buildings.
+1. Deepen the generated city districts with complete interiors, recognizable landmarks, bridges, embankments, transport and explorable buildings.
 2. Replace generic villagers with custom character models, skins, animations and expressive dialogue UI.
 3. Add camera/blocking-based cinematic scenes with sound and music cues.
 4. Build a real phone GUI with fictional chat threads, gallery, notifications and original mini-games.
