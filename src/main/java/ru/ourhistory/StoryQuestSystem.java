@@ -13,7 +13,7 @@ public final class StoryQuestSystem {
     private static final String KEY="ourhistory_quest_stage";
     private static final int ALL_CITY_LANDMARKS=15;
     private static final String[] OBJECTIVES={
-        "Создай главный город командой /ohcity и отправляйся исследовать его.",
+        "Исследуй главный город и отправляйся к четырём важным городским местам.",
         "Исследуй четыре места города: парк, кафе, торговый центр и школьный район.",
         "Поговори с Матвеем о самом первом знакомстве.",
         "Найди Эвелину и поговори с ней.",
@@ -43,8 +43,10 @@ public final class StoryQuestSystem {
         p.sendSystemMessage(Component.literal("§a✓ "+message)); setStage(p,stage(p)+1);
     }
     public static void onCityBuilt(ServerPlayer p){
-        p.getPersistentData().putInt("ourhistory_city_discoveries",0);
-        if(stage(p)==0) complete(p,"Город стал твоей базой. Исследуй его четыре главные точки.");
+        if(stage(p)==0) {
+            p.getPersistentData().putInt("ourhistory_city_discoveries",0);
+            complete(p,"Город стал твоей базой. Исследуй его четыре главные точки.");
+        }
     }
     public static void onCityDiscovery(ServerPlayer p,int bit,String name){
         if(stage(p)!=1)return;
