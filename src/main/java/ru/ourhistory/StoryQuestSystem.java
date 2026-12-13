@@ -57,6 +57,10 @@ public final class StoryQuestSystem {
         p.sendSystemMessage(Component.literal("§7"+Integer.bitCount(mask&ALL_CITY_LANDMARKS)+"/4 районов исследовано."));
         if((mask&ALL_CITY_LANDMARKS)==ALL_CITY_LANDMARKS)complete(p,"Ты изучил основные районы города. Теперь найди Матвея.");
     }
+    /** Optional school-campus discoveries remain separate from the main city exploration chain. */
+    public static void onSchoolDiscovery(ServerPlayer p,int bit,String name){
+        p.sendSystemMessage(Component.literal("§bИсследована дополнительная локация школы: §f"+name));
+    }
     /** Kept for the optional school-campus generator; it no longer starts the main campaign. */
     public static void onCampusBuilt(ServerPlayer p){
         p.sendSystemMessage(Component.literal("§7Школьный корпус — дополнительная локация города. Главный сюжет начинается в /ohcity."));
