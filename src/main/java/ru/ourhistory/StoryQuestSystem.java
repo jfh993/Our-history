@@ -1,6 +1,5 @@
 package ru.ourhistory;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -68,6 +67,7 @@ public final class StoryQuestSystem {
     public static void onJournalOpened(ServerPlayer player) {
         if (stage(player) == 5) {
             complete(player, "Глава о признании пройдена. На этом известная история заканчивается.");
+            StoryProgress.setChapter(player, StoryScenes.SCENES.length - 1);
             player.sendSystemMessage(Component.literal("§d12 декабря · 14:16 — сообщение Эвелины. 14:17 — ответ Толи: «Давай»."));
         }
     }
